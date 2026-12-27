@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPS | Notices Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f8;color:#263746}
+button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid #e1e8ef;padding:25px 16px;flex-shrink:0}
+.brand{font-size:24px;font-weight:800;color:#168c91;padding:8px 12px}
+.brand small{display:block;font-size:11px;color:#718096;font-weight:500;margin-top:5px}
+.nav-title{font-size:11px;color:#9aa8b5;margin:30px 12px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:block;text-decoration:none;color:#526575;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#e5f3f3;color:#168c91;font-weight:700}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.topbar h1{font-size:25px}
+.topbar p{color:#718096;font-size:13px;margin-top:6px}
+.admin{background:#fff;padding:10px 15px;border-radius:9px;font-size:13px;border:1px solid #e1e8ef}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.stat{background:#fff;padding:20px;border:1px solid #e1e8ef;border-radius:12px}
+.stat span{font-size:12px;color:#718096}
+.stat strong{display:block;font-size:26px;margin-top:10px}
+.panel{background:#fff;border:1px solid #e1e8ef;border-radius:12px;padding:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.panel-head h2{font-size:18px}
+.btn{border:0;border-radius:7px;padding:10px 13px;cursor:pointer;font-size:12px;font-weight:600}
+.primary{background:#168c91;color:white}
+.secondary{background:#e8f1f5;color:#405768}
+.danger{background:#fff0f0;color:#c44d4d}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{padding:11px;border:1px solid #dce4eb;border-radius:7px;background:#fff;outline:none;min-width:150px}
+.filters input{flex:1;min-width:200px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{text-align:left;background:#f7f9fb;color:#718096;font-size:11px;text-transform:uppercase;padding:14px 12px}
+td{padding:14px 12px;border-bottom:1px solid #edf1f4;font-size:13px}
+.notice-title{font-weight:700}
+.sub{font-size:11px;color:#8997a4;margin-top:4px}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;background:#e5f5ef;color:#21815e}
+.status.draft{background:#fff5df;color:#a97818}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.empty{text-align:center;padding:35px;color:#718096}
+.notice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+.notice-card{background:#fff;border:1px solid #e1e8ef;border-radius:11px;padding:18px}
+.notice-card h3{font-size:15px;margin:10px 0}
+.notice-card p{font-size:13px;color:#718096;line-height:1.6}
+.notice-meta{font-size:11px;color:#8997a4;margin-top:13px}
+.modal-bg{display:none;position:fixed;inset:0;background:#172b3b88;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;width:100%;max-width:620px;max-height:90vh;overflow:auto;border-radius:13px;padding:24px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#edf2f5;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce4eb;border-radius:7px;outline:none}
+.field textarea{resize:vertical;min-height:120px}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.toast{position:fixed;bottom:20px;right:20px;background:#263746;color:#fff;padding:13px 18px;border-radius:8px;display:none;z-index:10;font-size:13px}
+@media(max-width:900px){.sidebar{width:190px}}
+@media(max-width:650px){.sidebar{display:none}.main{padding:16px}.topbar h1{font-size:21px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:13px}.notice-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">DIPS<small>ADVANCED SCHOOL PORTAL</small></div>
+<div class="nav-title">Main Menu</div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="students.html">Students</a>
+<a href="teachers.html">Teachers</a>
+<a href="classes.html">Classes</a>
+<a href="admissions.html">Admissions</a>
+<a class="active" href="notices.html">Notices</a>
+<a href="reports.html">Reports</a>
+</nav>
+<div class="nav-title">Website</div>
+<nav class="nav">
+<a href="../public/home.html">View Website</a>
+<a href="../../index.html">Login Page</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><h1>Notices Management</h1><p>Create and manage school announcements.</p></div>
+<div class="admin">Administrator</div>
+</header>
+
+<section class="stats">
+<div class="stat"><span>Total Notices</span><strong id="totalCount">0</strong></div>
+<div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div>
+<div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>All School Notices</h2>
+<button class="btn primary" onclick="openAdd()">+ Create Notice</button>
+</div>
+<div class="filters">
+<input id="search" placeholder="Search notice title..." oninput="render()">
+<select id="categoryFilter" onchange="render()">
+<option value="">All Categories</option>
+<option>Academic</option><option>Examination</option><option>Events</option><option>Holiday</option><option>General</option>
+</select>
+<select id="statusFilter" onchange="render()">
+<option value="">All Status</option><option>Published</option><option>Draft</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Notice Title</th><th>Category</th><th>Publish Date</th><th>Expiry Date</th><th>Status</th><th>Actions</th>
+</tr></thead>
+<tbody id="noticeRows"></tbody>
+</table>
+</div>
+</section>
+
+<h2 style="font-size:18px;margin:25px 0 0">Published Notice Preview</h2>
+<section class="notice-list" id="noticePreview"></section>
+</main>
+</div>
+
+<div class="modal-bg" id="noticeModal">
+<div class="modal">
+<div class="modal-head"><h2 id="formTitle">Create Notice</h2><button class="close" onclick="closeModal()">✕</button></div>
+<form id="noticeForm">
+<input type="hidden" id="editId">
+<div class="field"><label>Notice Title *</label><input id="title" required placeholder="Enter notice title"></div>
+<div class="field"><label>Category *</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Academic</option><option>Examination</option><option>Events</option><option>Holiday</option><option>General</option>
+</select></div>
+<div class="field"><label>Notice Description *</label><textarea id="description" required placeholder="Write complete notice details..."></textarea></div>
+<div class="field"><label>Publish Date *</label><input id="publishDate" type="date" required></div>
+<div class="field"><label>Expiry Date</label><input id="expiryDate" type="date"></div>
+<div class="field"><label>Status</label><select id="status"><option>Published</option><option>Draft</option></select></div>
+<div class="form-actions">
+<button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+<button type="submit" class="btn primary">Save Notice</button>
+</div>
+</form>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const starterNotices=[
+{id:1,title:"Annual Examination Schedule",category:"Examination",description:"The annual examination schedule will be shared with students. Students should contact their class teachers for further details.",publishDate:"2026-12-10",expiryDate:"2027-01-15",status:"Published"},
+{id:2,title:"Winter Vacation Announcement",category:"Holiday",description:"The school will observe the winter vacation as per the academic calendar. Please refer to the official school calendar for dates.",publishDate:"2026-12-12",expiryDate:"2027-01-05",status:"Published"},
+{id:3,title:"Parent Teacher Meeting",category:"Events",description:"A parent teacher meeting is planned. Parents are requested to coordinate with the school office for details.",publishDate:"2026-12-15",expiryDate:"2027-01-10",status:"Published"},
+{id:4,title:"Science Project Submission",category:"Academic",description:"Students should complete their science projects and follow the instructions shared by their respective teachers.",publishDate:"2026-12-18",expiryDate:"2027-01-20",status:"Draft"}
+];
+
+let notices;
+try{
+const saved=localStorage.getItem("dips_demo_notices");
+notices=saved?JSON.parse(saved):starterNotices;
+if(!Array.isArray(notices))notices=starterNotices;
+}catch{notices=starterNotices}
+
+function persist(){localStorage.setItem("dips_demo_notices",JSON.stringify(notices))}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const cf=document.getElementById("categoryFilter").value;
+const sf=document.getElementById("statusFilter").value;
+const filtered=notices.filter(n=>
+n.title.toLowerCase().includes(q)&&(!cf||n.category===cf)&&(!sf||n.status===sf)
+);
+document.getElementById("noticeRows").innerHTML=filtered.length?filtered.map(n=>`
+<tr>
+<td><div class="notice-title">${safe(n.title)}</div><div class="sub">${safe(n.description.slice(0,65))}...</div></td>
+<td>${safe(n.category)}</td><td>${safe(n.publishDate)}</td><td>${safe(n.expiryDate||"—")}</td>
+<td><span class="status ${n.status==="Draft"?"draft":""}">${safe(n.status)}</span></td>
+<td><div class="actions">
+<button class="btn secondary" onclick="editNotice(${n.id})">Edit</button>
+<button class="btn ${n.status==="Published"?"secondary":"primary"}" onclick="toggleStatus(${n.id})">${n.status==="Published"?"Unpublish":"Publish"}</button>
+<button class="btn danger" onclick="deleteNotice(${n.id})">Delete</button>
+</div></td>
+</tr>`).join(""):`<tr><td colspan="6" class="empty">No notices found.</td></tr>`;
+
+const published=notices.filter(n=>n.status==="Published");
+document.getElementById("totalCount").textContent=notices.length;
+document.getElementById("publishedCount").textContent=published.length;
+document.getElementById("draftCount").textContent=notices.filter(n=>n.status==="Draft").length;
+
+document.getElementById("noticePreview").innerHTML=published.length?published.map(n=>`
+<article class="notice-card">
+<span class="status">${safe(n.category)}</span>
+<h3>${safe(n.title)}</h3>
+<p>${safe(n.description)}</p>
+<div class="notice-meta">Published: ${safe(n.publishDate)} ${n.expiryDate?" | Expires: "+safe(n.expiryDate):""}</div>
+</article>`).join(""):`<div class="empty">No published notices available.</div>`;
+}
+
+function openAdd(){
+document.getElementById("noticeForm").reset();
+document.getElementById("editId").value="";
+document.getElementById("publishDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("formTitle").textContent="Create New Notice";
+document.getElementById("noticeModal").classList.add("show");
+}
+function closeModal(){document.getElementById("noticeModal").classList.remove("show")}
+
+document.getElementById("noticeForm").addEventListener("submit",e=>{
+e.preventDefault();
+const id=document.getElementById("editId").value;
+const notice={
+id:id?Number(id):Date.now(),
+title:document.getElementById("title").value.trim(),
+category:document.getElementById("category").value,
+description:document.getElementById("description").value.trim(),
+publishDate:document.getElementById("publishDate").value,
+expiryDate:document.getElementById("expiryDate").value,
+status:document.getElementById("status").value
+};
+if(id){
+notices=notices.map(n=>n.id===notice.id?notice:n);
+notify("Notice updated.");
+}else{
+notices.unshift(notice);
+notify("New notice created.");
+}
+persist();render();closeModal();
+});
+
+function editNotice(id){
+const n=notices.find(x=>x.id===id);if(!n)return;
+document.getElementById("editId").value=n.id;
+document.getElementById("title").value=n.title;
+document.getElementById("category").value=n.category;
+document.getElementById("description").value=n.description;
+document.getElementById("publishDate").value=n.publishDate;
+document.getElementById("expiryDate").value=n.expiryDate;
+document.getElementById("status").value=n.status;
+document.getElementById("formTitle").textContent="Edit Notice";
+document.getElementById("noticeModal").classList.add("show");
+}
+function toggleStatus(id){
+notices=notices.map(n=>n.id===id?{...n,status:n.status==="Published"?"Draft":"Published"}:n);
+persist();render();notify("Notice status updated.");
+}
+function deleteNotice(id){
+if(!confirm("Are you sure you want to delete this notice?"))return;
+notices=notices.filter(n=>n.id!==id);
+persist();render();notify("Notice deleted.");
+}
+function notify(message){
+const t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+render();
+</script>
+</body>
+</html>
